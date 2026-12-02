@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.12.3 (2026-12-02)
+
+- Documentation only, no behavior change: the auth session descriptions of the link expiry and the expiry time say that opening a setup link keeps it usable for at least 24 hours, so a setup in progress does not expire. See the API changelog.
+
 ## 0.12.2 (2026-11-24)
 
 - Documentation only, no behavior change: the README's invoice samples that queue a request or show a pending write now send `transaction_date`, which the sample company needs on its first invoice.
