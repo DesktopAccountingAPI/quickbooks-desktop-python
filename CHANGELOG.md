@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.12.5 (2026-12-08)
+
+- Released in lockstep with the other Desktop Accounting API packages; no entries for this package.
+
 ## 0.12.4 (2026-12-08)
 
 - Released in lockstep with the other Desktop Accounting API packages; no entries for this package.
