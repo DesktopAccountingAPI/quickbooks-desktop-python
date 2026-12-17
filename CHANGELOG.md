@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+## 1.0.0 (2026-12-17)
+
+- First stable release. From 1.0.0, a breaking change needs a new major version (README: versioning).
+- **Breaking:** `EventType.REQUEST_OUTCOME_RESOLVED` (`request.outcome_resolved`) is removed; the event could not fire. Remove it from webhook subscriptions.
+- **Breaking:** `Request.recovered` and `Request.recovered_object_id`, `recovered_object_id` on batch results and `ResultUnavailableError.recovered_object_id` are removed. They were always `false` and `null`. `ResultUnavailableError` is still raised for `500 INTERNAL_ERROR` with `details.reason` `result_unavailable`, and no longer for a succeeded request without a result.
+- **Breaking:** the waiting reason and diagnosis cause `write_recovery_pending` is renamed `earlier_write_unknown`.
+- **Breaking:** the error code `QBD_COMPANY_FILE_MISMATCH` is removed; it was never returned. A different company file is `QBD_WRONG_COMPANY_FILE_OPEN`.
+- **Breaking:** passing a plain dict where a request model or a list of models is expected (for example `lines=[{"item_id": ...}]`) raises `TypeError` before the request is sent, naming the parameter and the model. A dict was sent unchanged, so snake_case keys failed with a `400`. Migration: build the model, `SalesReceiptLineCreateInput(item_id=...)`.
+- Operations document error codes they could already return: `QBD_TRANSIENT_ERROR`, `QBD_REQUEST_NOT_PROCESSED`, `QBD_RESPONSE_UNREADABLE`, `REQUEST_CANCELED`, and `QBD_SALES_TAX_THROUGH_DATE_TOO_EARLY` on creating a sales tax payment check.
+- Bill or receive part of a purchase order: `qbd.bills.create` and `qbd.item_receipts.create` take `PurchaseItemLineCreateInput` items with `link_to_transaction_line` in `item_lines`, next to `ItemLineCreateInput` items. Existing code is unchanged.
+- README: since 2026-12-17, with this release, `/v1` changes are additive only, whatever the client or SDK version.
+- `RequestPendingError` messages say "The SDK did not return a final result for request {id}" and add the last observed status only when the SDK saw one. They no longer suggest resending or blame a timeout: check the request by ID or wait for a subscribed webhook, and do not resend a pending write. The `idempotency_key` docs and the README no longer suggest resending a pending or unknown write. Write descriptions and the README say to save one `idempotency_key` per write and reuse it only for an allowed retry within seven days (the SDK generates a key per call otherwise). README: the key-access sentence is corrected, and the Conductor porting section is scoped to what its examples show.
+- README: the idempotency example records a sales receipt with an inventory item line and handles `QBD_REFERENCE_NOT_FOUND`.
+- `OutcomeUnknownError` says not to resend a pending or unknown write: check the request by ID and, for an unknown outcome, verify the change in QuickBooks. README: `timeout_error` carries `details["diagnosis"]` only when available, and a webhook reports a request's status (retrieve the request for its result).
+
 ## 0.12.5 (2026-12-08)
 
 - Released in lockstep with the other Desktop Accounting API packages; no entries for this package.
@@ -103,7 +118,7 @@
 ## 0.6.0 (2026-10-12)
 
 - **Breaking:** the list parameters type of `qbd.classes.list` is renamed from `ClasseListParams` to `ClassListParams` (the generator dropped only the final "s" of "classes"). Rename the type in your code; nothing else changes. No other type name was affected.
-- `client.webhook_endpoints.rotate_secret()` works: the API now honors the Idempotency-Key the client always sends (a retry returns the same new secret without rotating twice) and answers an unknown endpoint ID with `404 RESOURCE_MISSING`. It answered `400 INVALID_PARAMETER`.
+- `client.webhook_endpoints.rotate_secret()` works: the API now honors the Idempotency-Key the client always sends (a retry returns the same new secret without rotating twice) and answers an unknown endpoint ID with `404 RESOURCE_MISSING`. It answered `400 INVALID_PARAMETER`. Clarification: for seven days, an identical rotation retry with the original key returns the secret only if still current. After expiry the key can rotate it again.
 - New error code `QBD_SALES_TAX_THROUGH_DATE_TOO_EARLY` (`ErrorCode.QBD_SALES_TAX_THROUGH_DATE_TOO_EARLY`): `422`, not retryable. QuickBooks refused a sales tax payment check and asked for a later sales tax 'through' date (status 3140); nothing changed. If the end user records the sales tax in QuickBooks instead, read and link that check rather than creating another. It answered `QBD_REFERENCE_NOT_FOUND` on `vendorId`.
 - A sales representative initial that is already in use answers `409 QBD_DUPLICATE_NAME` with `param` `initial` (QuickBooks status 3180). It answered `422 QBD_REQUEST_ERROR`.
 - `QBD_OBJECT_IN_USE` is `retryable` only when the record is open or locked in QuickBooks. A deletion or void refused because other records still use the object is `retryable: false`, so the client no longer treats it as worth repeating.

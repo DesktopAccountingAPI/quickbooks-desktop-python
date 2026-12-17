@@ -193,6 +193,25 @@ def test_create_serializes_decimal_and_reuses_idempotency_key_on_retry() -> None
     }
 
 
+def test_plain_dict_for_a_model_raises_type_error_before_sending() -> None:
+    rec = Recorder([httpx.Response(201, json=invoice_json())])
+    client = client_for(rec)
+    with pytest.raises(TypeError, match=r"qbd\.invoices\.create: lines takes a list of InvoiceLineCreateInput"):
+        client.qbd.invoices.create(customer_id="80000001-1", lines=[{"item_id": "80000005-1"}])  # type: ignore[list-item]
+    with pytest.raises(TypeError, match=r"billing_address takes AddressCreateInput, not a dict"):
+        client.qbd.invoices.create(customer_id="80000001-1", billing_address={"line1": "1 Main St"})  # type: ignore[arg-type]
+    # Nested inside a model: caught when the body is serialized, still before any request.
+    line = InvoiceLineCreateInput(item_id="80000005-1", custom_fields=[{"name": "Color"}])  # type: ignore[list-item]
+    with pytest.raises(
+        TypeError, match=r"InvoiceLineCreateInput: custom_fields takes a list of CustomFieldCreateInput"
+    ):
+        client.qbd.invoices.create(customer_id="80000001-1", lines=[line])
+    assert rec.requests == []
+    # The same call with models is sent.
+    assert client.qbd.invoices.create(customer_id="80000001-1", lines=[InvoiceLineCreateInput(item_id="1")]).id
+    assert len(rec.requests) == 1
+
+
 def test_caller_idempotency_key() -> None:
     rec = Recorder([httpx.Response(200, json=invoice_json())])
     client_for(rec).qbd.invoices.update("7-1", revision_number="1", memo="x", idempotency_key="my-key")
@@ -374,6 +393,22 @@ def test_pending_write_is_long_polled_not_resubmitted() -> None:
     assert "idempotency-key" not in rec.requests[1].headers
 
 
+def test_unconfirmed_write_500_stops_after_one_attempt_without_polling() -> None:
+    unknown = error_json(
+        "INTERNAL_ERROR", "INTERNAL_ERROR", 500, outcome="unknown", retryable=True, details={"requestId": "req_1"}
+    )
+    rec = Recorder(
+        [
+            httpx.Response(500, headers={"Daapi-Should-Retry": "true", "Retry-After": "0"}, json=unknown),
+            httpx.Response(200, json=request_json("succeeded", result=invoice_json())),
+        ]
+    )
+    with pytest.raises(daapi.InternalError) as info:
+        client_for(rec).qbd.invoices.create(customer_id="80000001-1")
+    assert info.value.outcome == "unknown"
+    assert len(rec.requests) == 1
+
+
 def test_enqueue_handle() -> None:
     rec = Recorder(
         [
@@ -394,26 +429,6 @@ def test_enqueue_handle() -> None:
     with pytest.raises(daapi.IntegrationError) as info:
         handle.result()
     assert info.value.code == "QBD_DUPLICATE_NAME" and info.value.status == 409
-
-
-@pytest.mark.parametrize("result_expired", [False, True])
-def test_handle_result_of_recovered_write_raises_result_unavailable(result_expired: bool) -> None:
-    recovered = request_json(
-        "succeeded",
-        outcome="applied",
-        resultExpired=result_expired,
-        recovered=True,
-        recoveredObjectId="8000000C-1700000000",
-    )
-    rec = Recorder([httpx.Response(202, json=request_json("queued")), httpx.Response(200, json=recovered)])
-    handle = client_for(rec).qbd.invoices.enqueue.create(customer_id="80000001-1", idempotency_key="key-1")
-    with pytest.raises(daapi.ResultUnavailableError) as info:
-        handle.result()
-    error = info.value
-    assert isinstance(error, daapi.InternalError)
-    assert error.request_id == "req_1" and error.outcome == "applied" and error.retryable is False
-    assert error.recovered_object_id == "8000000C-1700000000"
-    assert error.idempotency_key == "key-1"
 
 
 def test_raw_response() -> None:

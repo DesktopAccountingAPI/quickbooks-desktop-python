@@ -182,6 +182,19 @@ def body(fields: Mapping[str, Any]) -> dict[str, Any]:
     return {k: to_json(v) for k, v in fields.items() if not isinstance(v, NotGiven)}
 
 
+def reject_dict(owner: str, name: str, expected: str, value: Any) -> None:
+    """Raises ``TypeError`` when a plain dict is passed where a request model (or a list of them) is expected.
+
+    A dict would be sent unchanged, so its snake_case keys would reach the API as unknown fields
+    and fail there with a 400. ``None`` and omitted values pass.
+    """
+    hint = "Use the generated model types; their keyword arguments are the snake_case field names."
+    if isinstance(value, Mapping):
+        raise TypeError(f"{owner}: {name} takes {expected}, not a dict. {hint}")
+    if isinstance(value, (list, tuple)) and any(isinstance(v, Mapping) for v in value):
+        raise TypeError(f"{owner}: {name} takes a list of {expected}, not dicts. {hint}")
+
+
 def path_param(name: str, value: str) -> str:
     if not isinstance(value, str) or value == "":
         from ._errors import DaapiError
@@ -215,6 +228,14 @@ class InputModel(WireModel):
     """Base of generated request models. Unset fields are ``NOT_GIVEN`` and are not sent."""
 
     __slots__ = ()
+    _MODELS: ClassVar[tuple[tuple[str, str], ...]] = ()
+    """Attributes that take a request model or a list of them, with the expected type's name."""
+
+    def to_dict(self) -> dict[str, Any]:
+        """The model as wire JSON. Raises ``TypeError`` if a model-typed attribute holds a plain dict."""
+        for attr, expected in self._MODELS:
+            reject_dict(type(self).__name__, attr, expected, getattr(self, attr))
+        return super().to_dict()
 
     def __repr__(self) -> str:
         fields = ", ".join(

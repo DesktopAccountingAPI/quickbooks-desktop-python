@@ -38,7 +38,7 @@ from ._response import RawResponse
 from ._response import raw_response_mode as _raw_response_mode
 from ._version import USER_AGENT
 from ._wire import body as wire_body
-from ._wire import query_items
+from ._wire import query_items, reject_dict
 
 if TYPE_CHECKING:
     from ._handles import AsyncRequestHandle, RequestHandle
@@ -114,6 +114,8 @@ class Op(NamedTuple):
     """Accepts ``Daapi-Timeout-Seconds``."""
     queue_ttl: bool
     """Accepts ``Daapi-Queue-Ttl-Seconds`` in async mode."""
+    models: tuple[tuple[str, str, str], ...] = ()
+    """Body fields that take a request model or a list of them: wire name, Python name, expected type."""
 
 
 _REQUESTS_RETRIEVE = Op("requests.retrieve", write=False, end_user=False, server_timeout=False, queue_ttl=False)
@@ -317,8 +319,8 @@ def _connection_error(exc: httpx.TransportError) -> APIConnectionError:
 def _pending_request_id(error: APIError) -> Optional[str]:
     """The request to long-poll after ``504 QBD_REQUEST_TIMEOUT``, else None.
 
-    The request was sent and keeps running, whatever its ``outcome``: ``pending`` for a write,
-    ``not_applicable`` for a read. Same rule as every SDK: HTTP 504, code ``QBD_REQUEST_TIMEOUT``
+    The wait ended while the request was queued or in progress. Poll by ID, whatever its
+    ``outcome``: ``pending`` for a write, ``not_applicable`` for a read. Same rule as every SDK: HTTP 504, code ``QBD_REQUEST_TIMEOUT``
     and a non-empty ``details.requestId``.
     """
     if error.status != 504 or error.code != "QBD_REQUEST_TIMEOUT":
@@ -374,11 +376,6 @@ def settle_request(
             # QBD_RESPONSE_UNREADABLE, outcome applied): raise that catalog error, never None.
             code = error.get("httpStatusCode")
             raise error_from_object(error, status=code if isinstance(code, int) else None, headers=headers, body=data)
-        if data.get("result") is None and (data.get("recovered") or data.get("recoveredObjectId")):
-            # A single write the platform recovered after a lost acknowledgement: QuickBooks applied
-            # it, but its response body never arrived, so there is no result to return (review R3-03).
-            # This comes before the expiry check: an expired recovered write is still this error (SA-03).
-            raise _recovered_write_error(data, request_id, headers)
         if data.get("result") is None and data.get("resultExpired"):
             raise DaapiError(f"Request {request_id} succeeded, but its result is past the retention period.")
         return True, cast_result(data.get("result"))
@@ -403,28 +400,6 @@ def settle_request(
             body=data,
         )
     return False, None
-
-
-def _recovered_write_error(
-    data: Mapping[str, Any], request_id: Optional[str], headers: httpx.Headers
-) -> ResultUnavailableError:
-    object_id = data.get("recoveredObjectId") if isinstance(data.get("recoveredObjectId"), str) else None
-    message = (
-        f"Request {request_id} completed and QuickBooks applied it, but its result is not available: "
-        "the platform recovered the write without QuickBooks' response. "
-        + (f"Retrieve the object by its ID {object_id}. " if object_id else "")
-        + "Do not send it again."
-    )
-    error = {
-        "type": "INTERNAL_ERROR",
-        "code": "INTERNAL_ERROR",
-        "message": message,
-        "requestId": request_id,
-        "retryable": False,
-        "outcome": "applied",
-        "details": {"requestId": request_id, "reason": "result_unavailable", "recoveredObjectId": object_id},
-    }
-    return ResultUnavailableError(message, status=None, headers=headers, error=error, body=data)
 
 
 class _BaseClient:
@@ -612,6 +587,8 @@ class _BaseClient:
             content = raw_body.encode("utf-8")
             headers["Content-Type"] = content_type
         elif body is not None:
+            for wire, name, expected in op.models:
+                reject_dict(op.operation_id, name, expected, body.get(wire))
             content = json.dumps(wire_body(body), separators=(",", ":"), ensure_ascii=False).encode("utf-8")
             headers["Content-Type"] = "application/json"
         attempt_timeout = float(timeout) if timeout is not None else self.timeout
@@ -698,12 +675,12 @@ def _pending_error(
     idempotency_key: Optional[str] = None,
     poll_error: Optional[DaapiError] = None,
 ) -> RequestPendingError:
-    status = f" (status {last.status})" if last is not None else ""
-    why = f"checking it failed ({poll_error})" if poll_error is not None else "the call's time budget ended"
-    resend = f" or resend it only with Idempotency-Key {idempotency_key}" if idempotency_key else ""
+    status = f" Last observed status was {last.status}." if last is not None else ""
+    poll_note = f" (checking it failed: {poll_error})" if poll_error is not None else ""
     error = RequestPendingError(
-        f"Request {request_id} is still running in QuickBooks{status}: {why}. It was not resubmitted; check it "
-        f"later with client.requests.retrieve({request_id!r}, wait_seconds=60){resend}.",
+        f"The SDK did not return a final result for request {request_id}{poll_note}.{status} Check the "
+        f"request by ID with client.requests.retrieve({request_id!r}, wait_seconds=60) or wait for a subscribed "
+        "webhook. Do not resend a pending write.",
         request_id=request_id,
         request=last,
         timeout_error=timeout_error,

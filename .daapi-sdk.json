@@ -1,18 +1,18 @@
 {
   "repository": "DesktopAccountingAPI/quickbooks-desktop-python",
-  "sdkVersion": "0.12.5",
+  "sdkVersion": "1.0.0",
   "generator": {
     "name": "packages/sdk-generator",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "contract": {
     "path": "packages/api-contract/generated/openapi.json",
-    "sha256": "8f752ea41eb0efeb55f2d142156309908061ff6e6a6a7b9d6a2b44318e1dee38",
+    "sha256": "ee48454ea5d53700b96b9ac8f40991b3e3cfb06d981074144817e37f3cb85e1a",
     "openapi": "3.1.0",
     "apiVersion": "1.0.0"
   },
   "operations": 439,
-  "models": 1663,
+  "models": 1664,
   "enums": 127,
   "generatedFiles": [
     "api.md",

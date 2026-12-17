@@ -60,7 +60,7 @@ wheels = [
 
 [[package]]
 name = "desktopaccountingapi-quickbooks-desktop"
-version = "0.12.5"
+version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },

@@ -1563,8 +1563,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -1627,8 +1625,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -2018,8 +2014,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -2819,7 +2813,6 @@
                     "customFields": []
                   },
                   "error": null,
-                  "recoveredObjectId": null,
                   "warnings": []
                 },
                 {
@@ -2853,7 +2846,6 @@
                     "param": "id",
                     "details": {}
                   },
-                  "recoveredObjectId": null,
                   "warnings": []
                 },
                 {
@@ -2917,7 +2909,6 @@
                     "limitReached": false
                   },
                   "error": null,
-                  "recoveredObjectId": null,
                   "warnings": []
                 }
               ]
@@ -3005,7 +2996,6 @@
                     "id": "F-1"
                   },
                   "error": null,
-                  "recoveredObjectId": null,
                   "warnings": []
                 }
               ]
@@ -3021,110 +3011,6 @@
         },
         "resultVariants": [
           "UnknownBatchResult"
-        ]
-      }
-    },
-    {
-      "name": "batch_recovered_member_ids",
-      "description": "A batch recovered by reconciliation (its response was lost, every create was found in QuickBooks by its externalId) returns each create member as succeeded with data null and the QuickBooks ID in recoveredObjectId, which the SDK exposes on the result class.",
-      "call": {
-        "op": "qbd.batch",
-        "kind": "call",
-        "params": {
-          "requests": [
-            {
-              "operationId": "qbd.customers.create",
-              "body": {
-                "name": "Acme Supply"
-              }
-            },
-            {
-              "operationId": "qbd.customers.create",
-              "body": {
-                "name": "Acme Trading"
-              }
-            }
-          ]
-        }
-      },
-      "exchanges": [
-        {
-          "expect": {
-            "method": "POST",
-            "path": "/v1/quickbooks-desktop/batch",
-            "headers": {
-              "authorization": "Bearer sk_test_Conformance0Key0For0SDK0Tests000010nQFLR",
-              "daapi-end-user-id": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
-              "idempotency-key": {
-                "$uuid": true
-              },
-              "content-type": {
-                "$regex": "^application/json"
-              }
-            },
-            "body": {
-              "requests": [
-                {
-                  "operationId": "qbd.customers.create",
-                  "body": {
-                    "name": "Acme Supply"
-                  }
-                },
-                {
-                  "operationId": "qbd.customers.create",
-                  "body": {
-                    "name": "Acme Trading"
-                  }
-                }
-              ]
-            }
-          },
-          "respond": {
-            "status": 200,
-            "headers": {
-              "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w00t",
-              "Daapi-Idempotent-Replayed": "true"
-            },
-            "body": {
-              "objectType": "qbd_batch",
-              "onError": "stopOnError",
-              "outcome": "applied",
-              "results": [
-                {
-                  "index": 0,
-                  "operationId": "qbd.customers.create",
-                  "status": "succeeded",
-                  "outcome": "applied",
-                  "data": null,
-                  "error": null,
-                  "recoveredObjectId": "8000000A-1700000000",
-                  "warnings": []
-                },
-                {
-                  "index": 1,
-                  "operationId": "qbd.customers.create",
-                  "status": "succeeded",
-                  "outcome": "applied",
-                  "data": null,
-                  "error": null,
-                  "recoveredObjectId": "8000000B-1700000000",
-                  "warnings": []
-                }
-              ]
-            }
-          }
-        }
-      ],
-      "outcome": {
-        "result": {
-          "results.0.status": "succeeded",
-          "results.0.recoveredObjectId": "8000000A-1700000000",
-          "results.1.recoveredObjectId": "8000000B-1700000000"
-        },
-        "resultVariants": [
-          "BatchCustomerCreateResult",
-          "BatchCustomerCreateResult"
         ]
       }
     },
@@ -3175,7 +3061,7 @@
             "status": 502,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w00z",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w00t",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -3186,7 +3072,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 502,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w00z",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w00t",
                 "cause": "Why QBD_WRITE_OUTCOME_UNKNOWN happens.",
                 "fixes": [
                   {
@@ -3288,7 +3174,7 @@
             "status": 503,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w00v",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w00z",
               "Daapi-Should-Retry": "true",
               "Retry-After": "0"
             },
@@ -3300,7 +3186,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 503,
                 "integrationCode": "0x80040414",
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w00v",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w00z",
                 "cause": "Why QBD_MODAL_DIALOG_OPEN happens.",
                 "fixes": [
                   {
@@ -3352,7 +3238,7 @@
             "status": 201,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w010"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w00v"
             },
             "body": {
               "id": "7-1700000000",
@@ -3497,7 +3383,7 @@
             "status": 201,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w011",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w010",
               "Daapi-Idempotent-Replayed": "true"
             },
             "body": {
@@ -3612,7 +3498,7 @@
             "status": 201,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w012"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w011"
             },
             "body": {
               "id": "7-1700000000",
@@ -3707,7 +3593,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w013"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w012"
             },
             "body": {
               "id": "80000001-1700000000",
@@ -3787,7 +3673,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w014"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w013"
             },
             "body": {
               "id": "80000001-1700000000",
@@ -3885,7 +3771,7 @@
             "status": 429,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w015",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w014",
               "Daapi-Should-Retry": "true",
               "Retry-After": "0"
             },
@@ -3897,7 +3783,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 429,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w015",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w014",
                 "cause": "Why RATE_LIMITED happens.",
                 "fixes": [
                   {
@@ -3937,7 +3823,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w016"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w015"
             },
             "body": {
               "id": "80000001-1700000000",
@@ -4044,7 +3930,7 @@
             "status": 429,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w017",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w016",
               "Daapi-Should-Retry": "true",
               "Retry-After": "120"
             },
@@ -4056,7 +3942,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 429,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w017",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w016",
                 "cause": "Why RATE_LIMITED happens.",
                 "fixes": [
                   {
@@ -4096,7 +3982,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w018"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w017"
             },
             "body": {
               "id": "80000001-1700000000",
@@ -4202,7 +4088,7 @@
             "status": 429,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w019",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w018",
               "Daapi-Should-Retry": "true",
               "Retry-After": "120"
             },
@@ -4214,7 +4100,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 429,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w019",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w018",
                 "cause": "Why RATE_LIMITED happens.",
                 "fixes": [
                   {
@@ -4279,7 +4165,7 @@
             "status": 429,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01a",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w019",
               "Daapi-Should-Retry": "true",
               "Retry-After": "120"
             },
@@ -4291,7 +4177,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 429,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01a",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w019",
                 "cause": "Why RATE_LIMITED happens.",
                 "fixes": [
                   {
@@ -4353,7 +4239,7 @@
             "status": 429,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01b",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01a",
               "Daapi-Should-Retry": "true",
               "Retry-After": "2"
             },
@@ -4365,7 +4251,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 429,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01b",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01a",
                 "cause": "Why RATE_LIMITED happens.",
                 "fixes": [
                   {
@@ -4405,7 +4291,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01c"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01b"
             },
             "body": {
               "id": "80000001-1700000000",
@@ -4505,7 +4391,7 @@
             "status": 429,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01d",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01c",
               "Daapi-Should-Retry": "true",
               "Retry-After": "Wed, 21 Oct 2015 07:28:00 GMT"
             },
@@ -4517,7 +4403,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 429,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01d",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01c",
                 "cause": "Why RATE_LIMITED happens.",
                 "fixes": [
                   {
@@ -4557,7 +4443,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01e"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01d"
             },
             "body": {
               "id": "80000001-1700000000",
@@ -4660,7 +4546,7 @@
             "status": 429,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01f",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01e",
               "Daapi-Should-Retry": "true",
               "Retry-After": "Fri, 31 Dec 2100 23:59:59 GMT"
             },
@@ -4672,7 +4558,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 429,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01f",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01e",
                 "cause": "Why RATE_LIMITED happens.",
                 "fixes": [
                   {
@@ -4718,6 +4604,48 @@
         }
       },
       "exchanges": [
+        {
+          "expect": {
+            "method": "GET",
+            "path": "/v1/quickbooks-desktop/customers/80000001-1700000000"
+          },
+          "respond": {
+            "status": 503,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01f",
+              "Daapi-Should-Retry": "true",
+              "Retry-After": "0"
+            },
+            "body": {
+              "error": {
+                "type": "INTEGRATION_CONNECTION_ERROR",
+                "code": "QBD_MODAL_DIALOG_OPEN",
+                "message": "Conformance error QBD_MODAL_DIALOG_OPEN.",
+                "userFacingMessage": "Something went wrong. Please try again.",
+                "httpStatusCode": 503,
+                "integrationCode": "0x80040414",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01f",
+                "cause": "Why QBD_MODAL_DIALOG_OPEN happens.",
+                "fixes": [
+                  {
+                    "actor": "end_user",
+                    "action": "Close the open dialog in QuickBooks Desktop."
+                  },
+                  {
+                    "actor": "developer",
+                    "action": "Retry after the end user confirms."
+                  }
+                ],
+                "docsUrl": "https://www.desktopaccountingapi.com/docs/errors/#qbd_modal_dialog_open",
+                "retryable": true,
+                "outcome": "not_applied",
+                "param": null,
+                "details": {}
+              }
+            }
+          }
+        },
         {
           "expect": {
             "method": "GET",
@@ -4801,48 +4729,6 @@
               }
             }
           }
-        },
-        {
-          "expect": {
-            "method": "GET",
-            "path": "/v1/quickbooks-desktop/customers/80000001-1700000000"
-          },
-          "respond": {
-            "status": 503,
-            "headers": {
-              "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01z",
-              "Daapi-Should-Retry": "true",
-              "Retry-After": "0"
-            },
-            "body": {
-              "error": {
-                "type": "INTEGRATION_CONNECTION_ERROR",
-                "code": "QBD_MODAL_DIALOG_OPEN",
-                "message": "Conformance error QBD_MODAL_DIALOG_OPEN.",
-                "userFacingMessage": "Something went wrong. Please try again.",
-                "httpStatusCode": 503,
-                "integrationCode": "0x80040414",
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01z",
-                "cause": "Why QBD_MODAL_DIALOG_OPEN happens.",
-                "fixes": [
-                  {
-                    "actor": "end_user",
-                    "action": "Close the open dialog in QuickBooks Desktop."
-                  },
-                  {
-                    "actor": "developer",
-                    "action": "Retry after the end user confirms."
-                  }
-                ],
-                "docsUrl": "https://www.desktopaccountingapi.com/docs/errors/#qbd_modal_dialog_open",
-                "retryable": true,
-                "outcome": "not_applied",
-                "param": null,
-                "details": {}
-              }
-            }
-          }
         }
       ],
       "outcome": {
@@ -4851,7 +4737,7 @@
           "type": "INTEGRATION_CONNECTION_ERROR",
           "code": "QBD_MODAL_DIALOG_OPEN",
           "status": 503,
-          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01z",
+          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01h",
           "retryable": true,
           "integrationCode": "0x80040414"
         }
@@ -4880,7 +4766,7 @@
             "status": 503,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01j",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01z",
               "Daapi-Should-Retry": "true",
               "Retry-After": "0"
             },
@@ -4892,7 +4778,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 503,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01j",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01z",
                 "cause": "Why SERVICE_UNAVAILABLE happens.",
                 "fixes": [
                   {
@@ -4961,7 +4847,7 @@
             "status": 400,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01k",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01j",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -4972,7 +4858,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 400,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01k",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01j",
                 "cause": "Why INVALID_PARAMETER happens.",
                 "fixes": [
                   {
@@ -5002,7 +4888,7 @@
           "status": 400,
           "message": "lines[0].rate must be a decimal string.",
           "userFacingMessage": "Something went wrong. Please try again.",
-          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01k",
+          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01j",
           "param": "lines[0].rate",
           "retryable": false,
           "outcome": "not_applied",
@@ -5050,7 +4936,7 @@
             "status": 502,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01z",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01k",
               "Daapi-Should-Retry": "true",
               "Retry-After": "0"
             },
@@ -5062,7 +4948,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 502,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01z",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01k",
                 "cause": "Why QBD_WRITE_OUTCOME_UNKNOWN happens.",
                 "fixes": [
                   {
@@ -5091,7 +4977,7 @@
           "code": "QBD_WRITE_OUTCOME_UNKNOWN",
           "status": 502,
           "outcome": "unknown",
-          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01z"
+          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01k"
         }
       }
     },
@@ -5124,7 +5010,7 @@
             "status": 500,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01m",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01z",
               "Daapi-Should-Retry": "true"
             },
             "body": {
@@ -5135,7 +5021,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 500,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01m",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01z",
                 "cause": "Why INTERNAL_ERROR happens.",
                 "fixes": [
                   {
@@ -5170,7 +5056,7 @@
     },
     {
       "name": "result_unavailable_error_is_typed_and_never_retried",
-      "description": "500 INTERNAL_ERROR with details.reason result_unavailable (the write completed and was applied, but its stored result is gone) raises ResultUnavailableError (outcome applied, recoveredObjectId null) and is never retried, even with Daapi-Should-Retry: true.",
+      "description": "500 INTERNAL_ERROR with details.reason result_unavailable (the write completed and was applied, but its stored result is gone) raises ResultUnavailableError (outcome applied) and is never retried, even with Daapi-Should-Retry: true.",
       "call": {
         "op": "endUsers.passthrough",
         "kind": "call",
@@ -5207,7 +5093,7 @@
             "status": 500,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01n",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01m",
               "Daapi-Should-Retry": "true",
               "Retry-After": "0"
             },
@@ -5219,7 +5105,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 500,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01n",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01m",
                 "cause": "Why INTERNAL_ERROR happens.",
                 "fixes": [
                   {
@@ -5236,7 +5122,7 @@
                 "outcome": "applied",
                 "param": null,
                 "details": {
-                  "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01n",
+                  "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01m",
                   "reason": "result_unavailable"
                 }
               }
@@ -5250,12 +5136,11 @@
           "type": "INTERNAL_ERROR",
           "code": "INTERNAL_ERROR",
           "status": 500,
-          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01n",
+          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01m",
           "outcome": "applied",
           "retryable": false,
-          "recoveredObjectId": null,
           "details": {
-            "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01n",
+            "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01m",
             "reason": "result_unavailable"
           },
           "idempotencyKey": "$uuid"
@@ -5282,7 +5167,7 @@
             "status": 401,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01z",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01n",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -5293,7 +5178,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 401,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01z",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01n",
                 "cause": "Why API_KEY_INVALID happens.",
                 "fixes": [
                   {
@@ -5344,7 +5229,7 @@
             "status": 403,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01p",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01z",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -5355,7 +5240,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 403,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01p",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01z",
                 "cause": "Why PERMISSION_DENIED happens.",
                 "fixes": [
                   {
@@ -5383,7 +5268,7 @@
           "type": "PERMISSION_ERROR",
           "code": "PERMISSION_DENIED",
           "status": 403,
-          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01p"
+          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01z"
         }
       }
     },
@@ -5407,7 +5292,7 @@
             "status": 402,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01q",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01p",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -5418,7 +5303,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 402,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01q",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01p",
                 "cause": "Why BILLING_REQUIRED happens.",
                 "fixes": [
                   {
@@ -5446,7 +5331,7 @@
           "type": "BILLING_ERROR",
           "code": "BILLING_REQUIRED",
           "status": 402,
-          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01q"
+          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01p"
         }
       }
     },
@@ -5470,7 +5355,7 @@
             "status": 404,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01r",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01q",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -5481,7 +5366,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 404,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01r",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01q",
                 "cause": "Why QBD_OBJECT_NOT_FOUND happens.",
                 "fixes": [
                   {
@@ -5509,7 +5394,7 @@
           "type": "INTEGRATION_ERROR",
           "code": "QBD_OBJECT_NOT_FOUND",
           "status": 404,
-          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01r"
+          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01q"
         }
       }
     },
@@ -5533,7 +5418,7 @@
             "status": 418,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01s",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01r",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -5544,7 +5429,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 418,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01s",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w01r",
                 "cause": "Why FUTURE_ERROR_CODE happens.",
                 "fixes": [
                   {
@@ -5645,7 +5530,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01t"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01s"
             },
             "body": {
               "id": "7-1700000000",
@@ -5735,7 +5620,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01z"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01t"
             },
             "body": {
               "id": "1A-1797325899",
@@ -5797,7 +5682,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01v"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01z"
             },
             "body": {
               "id": "7-1700000000",
@@ -5845,7 +5730,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w020"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w01v"
             },
             "body": {
               "status": "ok",
@@ -6020,7 +5905,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w021"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w020"
             },
             "body": {
               "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
@@ -6055,8 +5940,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -6121,7 +6004,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w022"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w021"
             },
             "body": {
               "CustomerQueryRs": {
@@ -6175,7 +6058,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/xml; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w023"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w022"
             },
             "rawBody": "<QBXMLMsgsRs><CustomerQueryRs statusCode=\"0\" statusSeverity=\"Info\" statusMessage=\"Status OK\"></CustomerQueryRs></QBXMLMsgsRs>"
           }
@@ -6225,7 +6108,7 @@
             "status": 504,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w024",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w023",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -6236,7 +6119,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 504,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w024",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w023",
                 "cause": "Why QBD_REQUEST_TIMEOUT happens.",
                 "fixes": [
                   {
@@ -6278,7 +6161,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w025"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w024"
             },
             "body": {
               "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zx",
@@ -6313,8 +6196,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -6370,7 +6251,7 @@
             "status": 504,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w025",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -6381,7 +6262,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 504,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w025",
                 "cause": "Why QBD_REQUEST_TIMEOUT happens.",
                 "fixes": [
                   {
@@ -6423,7 +6304,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w027"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w026"
             },
             "body": {
               "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
@@ -6458,8 +6339,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -6487,7 +6366,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w028"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w027"
             },
             "body": {
               "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
@@ -6522,8 +6401,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -6621,7 +6498,7 @@
             "status": 504,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w025",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -6632,7 +6509,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 504,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w025",
                 "cause": "Why QBD_REQUEST_TIMEOUT happens.",
                 "fixes": [
                   {
@@ -6674,7 +6551,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02a"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w029"
             },
             "body": {
               "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
@@ -6709,8 +6586,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": {
@@ -6720,7 +6595,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 409,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w029",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w028",
                 "cause": "Why QBD_DUPLICATE_NAME happens.",
                 "fixes": [
                   {
@@ -6749,7 +6624,7 @@
           "class": "IntegrationError",
           "code": "QBD_DUPLICATE_NAME",
           "type": "INTEGRATION_ERROR",
-          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w029"
+          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w028"
         }
       }
     },
@@ -6785,7 +6660,7 @@
             "status": 504,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w025",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -6796,7 +6671,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 504,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w025",
                 "cause": "Why QBD_REQUEST_TIMEOUT happens.",
                 "fixes": [
                   {
@@ -6838,7 +6713,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02c"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02b"
             },
             "body": {
               "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
@@ -6873,8 +6748,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -6926,7 +6799,7 @@
             "status": 504,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02d",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02c",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -6937,7 +6810,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 504,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02d",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02c",
                 "cause": "Why QBD_REQUEST_TIMEOUT happens.",
                 "fixes": [
                   {
@@ -6979,7 +6852,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02e"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02d"
             },
             "body": {
               "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zr",
@@ -7014,8 +6887,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -7043,7 +6914,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02f"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02e"
             },
             "body": {
               "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zr",
@@ -7078,8 +6949,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -7185,7 +7054,7 @@
             "status": 504,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02d",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02c",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -7196,7 +7065,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 504,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02d",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02c",
                 "cause": "Why QBD_REQUEST_TIMEOUT happens.",
                 "fixes": [
                   {
@@ -7273,8 +7142,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -7385,7 +7252,7 @@
             "status": 504,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02d",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02c",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -7396,7 +7263,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 504,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02d",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02c",
                 "cause": "Why QBD_REQUEST_TIMEOUT happens.",
                 "fixes": [
                   {
@@ -7438,7 +7305,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02z"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02h"
             },
             "body": {
               "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zr",
@@ -7473,8 +7340,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -7538,7 +7403,7 @@
             "status": 504,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w025",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -7549,7 +7414,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 504,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w025",
                 "cause": "Why QBD_REQUEST_TIMEOUT happens.",
                 "fixes": [
                   {
@@ -7591,7 +7456,7 @@
             "status": 429,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02j",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02z",
               "Daapi-Should-Retry": "true",
               "Retry-After": "0"
             },
@@ -7603,7 +7468,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 429,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02j",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02z",
                 "cause": "Why RATE_LIMITED happens.",
                 "fixes": [
                   {
@@ -7679,7 +7544,7 @@
             "status": 504,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w025",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -7690,7 +7555,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 504,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w025",
                 "cause": "Why QBD_REQUEST_TIMEOUT happens.",
                 "fixes": [
                   {
@@ -7732,7 +7597,7 @@
             "status": 503,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02z",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02k",
               "Daapi-Should-Retry": "true"
             },
             "body": {
@@ -7743,7 +7608,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 503,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02z",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02k",
                 "cause": "Why SERVICE_UNAVAILABLE happens.",
                 "fixes": [
                   {
@@ -7819,7 +7684,7 @@
             "status": 504,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w025",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -7830,7 +7695,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 504,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w025",
                 "cause": "Why QBD_REQUEST_TIMEOUT happens.",
                 "fixes": [
                   {
@@ -7872,7 +7737,7 @@
             "status": 404,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02n",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02m",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -7883,7 +7748,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 404,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02n",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02m",
                 "cause": "Why RESOURCE_MISSING happens.",
                 "fixes": [
                   {
@@ -7959,7 +7824,7 @@
             "status": 504,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w025",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -7970,7 +7835,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 504,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w025",
                 "cause": "Why QBD_REQUEST_TIMEOUT happens.",
                 "fixes": [
                   {
@@ -8068,7 +7933,7 @@
             "status": 504,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w025",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -8079,7 +7944,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 504,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w025",
                 "cause": "Why QBD_REQUEST_TIMEOUT happens.",
                 "fixes": [
                   {
@@ -8121,7 +7986,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02r"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02q"
             },
             "body": {
               "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
@@ -8156,8 +8021,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -8267,7 +8130,7 @@
             "status": 504,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w025",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -8278,7 +8141,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 504,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w026",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w025",
                 "cause": "Why QBD_REQUEST_TIMEOUT happens.",
                 "fixes": [
                   {
@@ -8320,7 +8183,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02t"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02s"
             },
             "body": {
               "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
@@ -8355,8 +8218,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": {
@@ -8366,7 +8227,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 502,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02s",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02r",
                 "cause": "Why QBD_WRITE_OUTCOME_UNKNOWN happens.",
                 "fixes": [
                   {
@@ -8397,326 +8258,6 @@
           "class": "OutcomeUnknownError",
           "code": "QBD_WRITE_OUTCOME_UNKNOWN",
           "outcome": "unknown",
-          "idempotencyKey": "conformance-pending-key-1"
-        }
-      }
-    },
-    {
-      "name": "sync_timeout_then_recovered_write_raises_result_unavailable",
-      "description": "After 504 QBD_REQUEST_TIMEOUT, the long-polled write succeeds by recovery (outcome applied, recovered, result null, recoveredObjectId set). The SDK raises ResultUnavailableError with the request ID, outcome applied and recoveredObjectId, never a null or unparseable result, and never resends the write.",
-      "client": {
-        "timeoutMs": 20000
-      },
-      "call": {
-        "op": "qbd.invoices.create",
-        "kind": "call",
-        "params": {
-          "customerId": "80000001-1700000000",
-          "transactionDate": "2026-10-05",
-          "memo": "Conformance invoice",
-          "lines": [
-            {
-              "itemId": "80000005-1700000000",
-              "quantity": 2,
-              "rate": "52.75"
-            }
-          ]
-        },
-        "options": {
-          "idempotencyKey": "conformance-pending-key-1"
-        }
-      },
-      "exchanges": [
-        {
-          "expect": {
-            "method": "POST",
-            "path": "/v1/quickbooks-desktop/invoices",
-            "headers": {
-              "authorization": "Bearer sk_test_Conformance0Key0For0SDK0Tests000010nQFLR",
-              "daapi-end-user-id": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
-              "idempotency-key": "conformance-pending-key-1",
-              "content-type": {
-                "$regex": "^application/json"
-              }
-            }
-          },
-          "respond": {
-            "status": 504,
-            "headers": {
-              "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w026",
-              "Daapi-Should-Retry": "false"
-            },
-            "body": {
-              "error": {
-                "type": "INTEGRATION_CONNECTION_ERROR",
-                "code": "QBD_REQUEST_TIMEOUT",
-                "message": "Conformance error QBD_REQUEST_TIMEOUT.",
-                "userFacingMessage": "Something went wrong. Please try again.",
-                "httpStatusCode": 504,
-                "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w026",
-                "cause": "Why QBD_REQUEST_TIMEOUT happens.",
-                "fixes": [
-                  {
-                    "actor": "end_user",
-                    "action": "Close the open dialog in QuickBooks Desktop."
-                  },
-                  {
-                    "actor": "developer",
-                    "action": "Retry after the end user confirms."
-                  }
-                ],
-                "docsUrl": "https://www.desktopaccountingapi.com/docs/errors/#qbd_request_timeout",
-                "retryable": false,
-                "outcome": "pending",
-                "param": null,
-                "details": {
-                  "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w1zd"
-                }
-              }
-            }
-          }
-        },
-        {
-          "expect": {
-            "method": "GET",
-            "path": "/v1/requests/req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-            "query": {
-              "waitSeconds": {
-                "$regex": "^[0-9]+$"
-              }
-            },
-            "headers": {
-              "idempotency-key": {
-                "$absent": true
-              }
-            }
-          },
-          "respond": {
-            "status": 200,
-            "headers": {
-              "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02z"
-            },
-            "body": {
-              "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-              "objectType": "request",
-              "createdAt": "2026-10-05T16:03:59.002Z",
-              "projectId": "proj_01j9x4m6v4c8k2t7q0r5s3w1zf",
-              "endUserId": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
-              "connectionId": "conn_01j9x4m6v4c8k2t7q0r5s3w1zc",
-              "operationId": "qbd.invoices.create",
-              "method": "POST",
-              "path": "/v1/quickbooks-desktop/invoices",
-              "mode": "sync",
-              "status": "succeeded",
-              "outcome": "applied",
-              "sentAt": null,
-              "completedAt": "2026-10-05T16:09:00.000Z",
-              "durationMs": null,
-              "idempotencyKeyPresent": false,
-              "previousRequestId": null,
-              "waitingReason": null,
-              "queuePosition": null,
-              "queueTtlExpiresAt": null,
-              "timings": {
-                "queuedMs": null,
-                "quickbooksMs": null,
-                "totalMs": null
-              },
-              "quickbooks": {
-                "qbxmlVersion": null,
-                "messageSetId": null,
-                "statusCode": null,
-                "statusSeverity": null
-              },
-              "warnings": [],
-              "recovered": true,
-              "recoveredObjectId": "8000000C-1700000000",
-              "timeline": [],
-              "diagnosis": null,
-              "error": null,
-              "result": null,
-              "resultExpired": false
-            }
-          }
-        }
-      ],
-      "outcome": {
-        "error": {
-          "class": "ResultUnavailableError",
-          "type": "INTERNAL_ERROR",
-          "code": "INTERNAL_ERROR",
-          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-          "outcome": "applied",
-          "retryable": false,
-          "recoveredObjectId": "8000000C-1700000000",
-          "details": {
-            "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-            "reason": "result_unavailable",
-            "recoveredObjectId": "8000000C-1700000000"
-          },
-          "idempotencyKey": "conformance-pending-key-1"
-        }
-      }
-    },
-    {
-      "name": "sync_timeout_then_recovered_expired_write_raises_result_unavailable",
-      "description": "After 504 QBD_REQUEST_TIMEOUT, the long-polled write succeeded by recovery and its result is also past retention (resultExpired true). The SDK raises ResultUnavailableError with the request ID, outcome applied and recoveredObjectId, not the generic expiry error.",
-      "client": {
-        "timeoutMs": 20000
-      },
-      "call": {
-        "op": "qbd.invoices.create",
-        "kind": "call",
-        "params": {
-          "customerId": "80000001-1700000000",
-          "transactionDate": "2026-10-05",
-          "memo": "Conformance invoice",
-          "lines": [
-            {
-              "itemId": "80000005-1700000000",
-              "quantity": 2,
-              "rate": "52.75"
-            }
-          ]
-        },
-        "options": {
-          "idempotencyKey": "conformance-pending-key-1"
-        }
-      },
-      "exchanges": [
-        {
-          "expect": {
-            "method": "POST",
-            "path": "/v1/quickbooks-desktop/invoices",
-            "headers": {
-              "authorization": "Bearer sk_test_Conformance0Key0For0SDK0Tests000010nQFLR",
-              "daapi-end-user-id": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
-              "idempotency-key": "conformance-pending-key-1",
-              "content-type": {
-                "$regex": "^application/json"
-              }
-            }
-          },
-          "respond": {
-            "status": 504,
-            "headers": {
-              "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w026",
-              "Daapi-Should-Retry": "false"
-            },
-            "body": {
-              "error": {
-                "type": "INTEGRATION_CONNECTION_ERROR",
-                "code": "QBD_REQUEST_TIMEOUT",
-                "message": "Conformance error QBD_REQUEST_TIMEOUT.",
-                "userFacingMessage": "Something went wrong. Please try again.",
-                "httpStatusCode": 504,
-                "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w026",
-                "cause": "Why QBD_REQUEST_TIMEOUT happens.",
-                "fixes": [
-                  {
-                    "actor": "end_user",
-                    "action": "Close the open dialog in QuickBooks Desktop."
-                  },
-                  {
-                    "actor": "developer",
-                    "action": "Retry after the end user confirms."
-                  }
-                ],
-                "docsUrl": "https://www.desktopaccountingapi.com/docs/errors/#qbd_request_timeout",
-                "retryable": false,
-                "outcome": "pending",
-                "param": null,
-                "details": {
-                  "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w1zd"
-                }
-              }
-            }
-          }
-        },
-        {
-          "expect": {
-            "method": "GET",
-            "path": "/v1/requests/req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-            "query": {
-              "waitSeconds": {
-                "$regex": "^[0-9]+$"
-              }
-            },
-            "headers": {
-              "idempotency-key": {
-                "$absent": true
-              }
-            }
-          },
-          "respond": {
-            "status": 200,
-            "headers": {
-              "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02v"
-            },
-            "body": {
-              "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-              "objectType": "request",
-              "createdAt": "2026-10-05T16:03:59.002Z",
-              "projectId": "proj_01j9x4m6v4c8k2t7q0r5s3w1zf",
-              "endUserId": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
-              "connectionId": "conn_01j9x4m6v4c8k2t7q0r5s3w1zc",
-              "operationId": "qbd.invoices.create",
-              "method": "POST",
-              "path": "/v1/quickbooks-desktop/invoices",
-              "mode": "sync",
-              "status": "succeeded",
-              "outcome": "applied",
-              "sentAt": null,
-              "completedAt": "2026-10-05T16:09:00.000Z",
-              "durationMs": null,
-              "idempotencyKeyPresent": false,
-              "previousRequestId": null,
-              "waitingReason": null,
-              "queuePosition": null,
-              "queueTtlExpiresAt": null,
-              "timings": {
-                "queuedMs": null,
-                "quickbooksMs": null,
-                "totalMs": null
-              },
-              "quickbooks": {
-                "qbxmlVersion": null,
-                "messageSetId": null,
-                "statusCode": null,
-                "statusSeverity": null
-              },
-              "warnings": [],
-              "recovered": true,
-              "recoveredObjectId": "8000000C-1700000000",
-              "timeline": [],
-              "diagnosis": null,
-              "error": null,
-              "result": null,
-              "resultExpired": true
-            }
-          }
-        }
-      ],
-      "outcome": {
-        "error": {
-          "class": "ResultUnavailableError",
-          "type": "INTERNAL_ERROR",
-          "code": "INTERNAL_ERROR",
-          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-          "outcome": "applied",
-          "retryable": false,
-          "recoveredObjectId": "8000000C-1700000000",
-          "details": {
-            "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-            "reason": "result_unavailable",
-            "recoveredObjectId": "8000000C-1700000000"
-          },
           "idempotencyKey": "conformance-pending-key-1"
         }
       }
@@ -8760,7 +8301,7 @@
             "status": 400,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w030",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02t",
               "Daapi-Should-Retry": "false"
             },
             "body": {
@@ -8771,7 +8312,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 400,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w030",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02t",
                 "cause": "Why INVALID_PARAMETER happens.",
                 "fixes": [
                   {
@@ -8847,7 +8388,7 @@
             "status": 202,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w031",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02z",
               "Location": "/v1/requests/req_01j9x4m6v4c8k2t7q0r5s3w1zd"
             },
             "body": {
@@ -8883,8 +8424,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -8912,7 +8451,7 @@
             "status": 503,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02z",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w02k",
               "Daapi-Should-Retry": "true"
             },
             "body": {
@@ -8923,7 +8462,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 503,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02z",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w02k",
                 "cause": "Why SERVICE_UNAVAILABLE happens.",
                 "fixes": [
                   {
@@ -9001,7 +8540,7 @@
             "status": 202,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w034",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w031",
               "Location": "/v1/requests/req_01j9x4m6v4c8k2t7q0r5s3w1zd"
             },
             "body": {
@@ -9037,8 +8576,278 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
+              "timeline": [],
+              "diagnosis": null,
+              "error": null,
+              "result": null,
+              "resultExpired": false
+            }
+          }
+        },
+        {
+          "expect": {
+            "method": "GET",
+            "path": "/v1/requests/req_01j9x4m6v4c8k2t7q0r5s3w1zd",
+            "query": {
+              "waitSeconds": {
+                "$regex": "^[0-9]+$"
+              }
+            },
+            "headers": {
+              "idempotency-key": {
+                "$absent": true
+              }
+            }
+          },
+          "respond": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w032"
+            },
+            "body": {
+              "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
+              "objectType": "request",
+              "createdAt": "2026-10-05T16:03:59.002Z",
+              "projectId": "proj_01j9x4m6v4c8k2t7q0r5s3w1zf",
+              "endUserId": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
+              "connectionId": "conn_01j9x4m6v4c8k2t7q0r5s3w1zc",
+              "operationId": "qbd.invoices.create",
+              "method": "POST",
+              "path": "/v1/quickbooks-desktop/invoices",
+              "mode": "async",
+              "status": "succeeded",
+              "outcome": "applied",
+              "sentAt": null,
+              "completedAt": null,
+              "durationMs": null,
+              "idempotencyKeyPresent": false,
+              "previousRequestId": null,
+              "waitingReason": null,
+              "queuePosition": null,
+              "queueTtlExpiresAt": null,
+              "timings": {
+                "queuedMs": null,
+                "quickbooksMs": null,
+                "totalMs": null
+              },
+              "quickbooks": {
+                "qbxmlVersion": null,
+                "messageSetId": null,
+                "statusCode": null,
+                "statusSeverity": null
+              },
+              "warnings": [],
+              "timeline": [],
+              "diagnosis": null,
+              "error": {
+                "type": "INTERNAL_ERROR",
+                "code": "QBD_RESPONSE_UNREADABLE",
+                "message": "Conformance error QBD_RESPONSE_UNREADABLE.",
+                "userFacingMessage": "Something went wrong. Please try again.",
+                "httpStatusCode": 500,
+                "integrationCode": null,
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w030",
+                "cause": "Why QBD_RESPONSE_UNREADABLE happens.",
+                "fixes": [
+                  {
+                    "actor": "end_user",
+                    "action": "Close the open dialog in QuickBooks Desktop."
+                  },
+                  {
+                    "actor": "developer",
+                    "action": "Retry after the end user confirms."
+                  }
+                ],
+                "docsUrl": "https://www.desktopaccountingapi.com/docs/errors/#qbd_response_unreadable",
+                "retryable": false,
+                "outcome": "applied",
+                "param": null,
+                "details": {
+                  "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
+                  "objectId": null,
+                  "issues": [
+                    {
+                      "path": "id",
+                      "message": "Required"
+                    }
+                  ]
+                }
+              },
+              "result": null,
+              "resultExpired": false
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "handle": {
+          "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
+          "status": "queued"
+        },
+        "error": {
+          "class": "InternalError",
+          "code": "QBD_RESPONSE_UNREADABLE",
+          "outcome": "applied",
+          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w030",
+          "idempotencyKey": "$uuid"
+        }
+      }
+    },
+    {
+      "name": "async_mode_returns_handle_and_waits",
+      "description": "Async mode sends Prefer: respond-async, returns a request handle from the 202 response, and handle.wait() long-polls until the typed result is available.",
+      "call": {
+        "op": "qbd.invoices.create",
+        "kind": "enqueue",
+        "params": {
+          "customerId": "80000001-1700000000",
+          "transactionDate": "2026-10-05",
+          "memo": "Conformance invoice",
+          "lines": [
+            {
+              "itemId": "80000005-1700000000",
+              "quantity": 2,
+              "rate": "52.75"
+            }
+          ]
+        },
+        "wait": {
+          "timeoutMs": 20000
+        }
+      },
+      "exchanges": [
+        {
+          "expect": {
+            "method": "POST",
+            "path": "/v1/quickbooks-desktop/invoices",
+            "headers": {
+              "authorization": "Bearer sk_test_Conformance0Key0For0SDK0Tests000010nQFLR",
+              "daapi-end-user-id": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
+              "idempotency-key": {
+                "$uuid": true
+              },
+              "content-type": {
+                "$regex": "^application/json"
+              },
+              "prefer": "respond-async"
+            },
+            "body": {
+              "customerId": "80000001-1700000000",
+              "transactionDate": "2026-10-05",
+              "memo": "Conformance invoice",
+              "lines": [
+                {
+                  "itemId": "80000005-1700000000",
+                  "quantity": 2,
+                  "rate": "52.75"
+                }
+              ]
+            }
+          },
+          "respond": {
+            "status": 202,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w033",
+              "Location": "/v1/requests/req_01j9x4m6v4c8k2t7q0r5s3w1zd",
+              "Preference-Applied": "respond-async"
+            },
+            "body": {
+              "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
+              "objectType": "request",
+              "createdAt": "2026-10-05T16:03:59.002Z",
+              "projectId": "proj_01j9x4m6v4c8k2t7q0r5s3w1zf",
+              "endUserId": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
+              "connectionId": "conn_01j9x4m6v4c8k2t7q0r5s3w1zc",
+              "operationId": "qbd.invoices.create",
+              "method": "POST",
+              "path": "/v1/quickbooks-desktop/invoices",
+              "mode": "async",
+              "status": "queued",
+              "outcome": "pending",
+              "sentAt": null,
+              "completedAt": null,
+              "durationMs": null,
+              "idempotencyKeyPresent": false,
+              "previousRequestId": null,
+              "waitingReason": "awaiting_check_in",
+              "queuePosition": 1,
+              "queueTtlExpiresAt": null,
+              "timings": {
+                "queuedMs": null,
+                "quickbooksMs": null,
+                "totalMs": null
+              },
+              "quickbooks": {
+                "qbxmlVersion": null,
+                "messageSetId": null,
+                "statusCode": null,
+                "statusSeverity": null
+              },
+              "warnings": [],
+              "timeline": [],
+              "diagnosis": null,
+              "error": null,
+              "result": null,
+              "resultExpired": false
+            }
+          }
+        },
+        {
+          "expect": {
+            "method": "GET",
+            "path": "/v1/requests/req_01j9x4m6v4c8k2t7q0r5s3w1zd",
+            "query": {
+              "waitSeconds": {
+                "$regex": "^[0-9]+$"
+              }
+            },
+            "headers": {
+              "idempotency-key": {
+                "$absent": true
+              }
+            }
+          },
+          "respond": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w034"
+            },
+            "body": {
+              "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
+              "objectType": "request",
+              "createdAt": "2026-10-05T16:03:59.002Z",
+              "projectId": "proj_01j9x4m6v4c8k2t7q0r5s3w1zf",
+              "endUserId": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
+              "connectionId": "conn_01j9x4m6v4c8k2t7q0r5s3w1zc",
+              "operationId": "qbd.invoices.create",
+              "method": "POST",
+              "path": "/v1/quickbooks-desktop/invoices",
+              "mode": "async",
+              "status": "queued",
+              "outcome": "pending",
+              "sentAt": null,
+              "completedAt": null,
+              "durationMs": null,
+              "idempotencyKeyPresent": false,
+              "previousRequestId": null,
+              "waitingReason": "behind_other_requests",
+              "queuePosition": 1,
+              "queueTtlExpiresAt": null,
+              "timings": {
+                "queuedMs": null,
+                "quickbooksMs": null,
+                "totalMs": null
+              },
+              "quickbooks": {
+                "qbxmlVersion": null,
+                "messageSetId": null,
+                "statusCode": null,
+                "statusSeverity": null
+              },
+              "warnings": [],
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -9101,638 +8910,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
-              "timeline": [],
-              "diagnosis": null,
-              "error": {
-                "type": "INTERNAL_ERROR",
-                "code": "QBD_RESPONSE_UNREADABLE",
-                "message": "Conformance error QBD_RESPONSE_UNREADABLE.",
-                "userFacingMessage": "Something went wrong. Please try again.",
-                "httpStatusCode": 500,
-                "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w033",
-                "cause": "Why QBD_RESPONSE_UNREADABLE happens.",
-                "fixes": [
-                  {
-                    "actor": "end_user",
-                    "action": "Close the open dialog in QuickBooks Desktop."
-                  },
-                  {
-                    "actor": "developer",
-                    "action": "Retry after the end user confirms."
-                  }
-                ],
-                "docsUrl": "https://www.desktopaccountingapi.com/docs/errors/#qbd_response_unreadable",
-                "retryable": false,
-                "outcome": "applied",
-                "param": null,
-                "details": {
-                  "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-                  "objectId": null,
-                  "issues": [
-                    {
-                      "path": "id",
-                      "message": "Required"
-                    }
-                  ]
-                }
-              },
-              "result": null,
-              "resultExpired": false
-            }
-          }
-        }
-      ],
-      "outcome": {
-        "handle": {
-          "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-          "status": "queued"
-        },
-        "error": {
-          "class": "InternalError",
-          "code": "QBD_RESPONSE_UNREADABLE",
-          "outcome": "applied",
-          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w033",
-          "idempotencyKey": "$uuid"
-        }
-      }
-    },
-    {
-      "name": "async_wait_recovered_write_raises_result_unavailable",
-      "description": "handle.wait() on a write that succeeded by recovery (outcome applied, recovered, result null, recoveredObjectId set) raises ResultUnavailableError with the request ID, outcome applied and recoveredObjectId.",
-      "call": {
-        "op": "qbd.invoices.create",
-        "kind": "enqueue",
-        "params": {
-          "customerId": "80000001-1700000000",
-          "transactionDate": "2026-10-05",
-          "memo": "Conformance invoice",
-          "lines": [
-            {
-              "itemId": "80000005-1700000000",
-              "quantity": 2,
-              "rate": "52.75"
-            }
-          ]
-        },
-        "wait": {
-          "timeoutMs": 20000
-        }
-      },
-      "exchanges": [
-        {
-          "expect": {
-            "method": "POST",
-            "path": "/v1/quickbooks-desktop/invoices",
-            "headers": {
-              "authorization": "Bearer sk_test_Conformance0Key0For0SDK0Tests000010nQFLR",
-              "daapi-end-user-id": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
-              "idempotency-key": {
-                "$uuid": true
-              },
-              "content-type": {
-                "$regex": "^application/json"
-              },
-              "prefer": "respond-async"
-            }
-          },
-          "respond": {
-            "status": 202,
-            "headers": {
-              "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w036",
-              "Location": "/v1/requests/req_01j9x4m6v4c8k2t7q0r5s3w1zd"
-            },
-            "body": {
-              "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-              "objectType": "request",
-              "createdAt": "2026-10-05T16:03:59.002Z",
-              "projectId": "proj_01j9x4m6v4c8k2t7q0r5s3w1zf",
-              "endUserId": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
-              "connectionId": "conn_01j9x4m6v4c8k2t7q0r5s3w1zc",
-              "operationId": "qbd.invoices.create",
-              "method": "POST",
-              "path": "/v1/quickbooks-desktop/invoices",
-              "mode": "async",
-              "status": "queued",
-              "outcome": "pending",
-              "sentAt": null,
-              "completedAt": null,
-              "durationMs": null,
-              "idempotencyKeyPresent": false,
-              "previousRequestId": null,
-              "waitingReason": "awaiting_check_in",
-              "queuePosition": 1,
-              "queueTtlExpiresAt": null,
-              "timings": {
-                "queuedMs": null,
-                "quickbooksMs": null,
-                "totalMs": null
-              },
-              "quickbooks": {
-                "qbxmlVersion": null,
-                "messageSetId": null,
-                "statusCode": null,
-                "statusSeverity": null
-              },
-              "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
-              "timeline": [],
-              "diagnosis": null,
-              "error": null,
-              "result": null,
-              "resultExpired": false
-            }
-          }
-        },
-        {
-          "expect": {
-            "method": "GET",
-            "path": "/v1/requests/req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-            "query": {
-              "waitSeconds": {
-                "$regex": "^[0-9]+$"
-              }
-            },
-            "headers": {
-              "idempotency-key": {
-                "$absent": true
-              }
-            }
-          },
-          "respond": {
-            "status": 200,
-            "headers": {
-              "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w037"
-            },
-            "body": {
-              "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-              "objectType": "request",
-              "createdAt": "2026-10-05T16:03:59.002Z",
-              "projectId": "proj_01j9x4m6v4c8k2t7q0r5s3w1zf",
-              "endUserId": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
-              "connectionId": "conn_01j9x4m6v4c8k2t7q0r5s3w1zc",
-              "operationId": "qbd.invoices.create",
-              "method": "POST",
-              "path": "/v1/quickbooks-desktop/invoices",
-              "mode": "async",
-              "status": "succeeded",
-              "outcome": "applied",
-              "sentAt": null,
-              "completedAt": "2026-10-05T16:09:00.000Z",
-              "durationMs": null,
-              "idempotencyKeyPresent": false,
-              "previousRequestId": null,
-              "waitingReason": null,
-              "queuePosition": null,
-              "queueTtlExpiresAt": null,
-              "timings": {
-                "queuedMs": null,
-                "quickbooksMs": null,
-                "totalMs": null
-              },
-              "quickbooks": {
-                "qbxmlVersion": null,
-                "messageSetId": null,
-                "statusCode": null,
-                "statusSeverity": null
-              },
-              "warnings": [],
-              "recovered": true,
-              "recoveredObjectId": "8000000C-1700000000",
-              "timeline": [],
-              "diagnosis": null,
-              "error": null,
-              "result": null,
-              "resultExpired": false
-            }
-          }
-        }
-      ],
-      "outcome": {
-        "handle": {
-          "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-          "status": "queued"
-        },
-        "error": {
-          "class": "ResultUnavailableError",
-          "type": "INTERNAL_ERROR",
-          "code": "INTERNAL_ERROR",
-          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-          "outcome": "applied",
-          "retryable": false,
-          "recoveredObjectId": "8000000C-1700000000",
-          "details": {
-            "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-            "reason": "result_unavailable",
-            "recoveredObjectId": "8000000C-1700000000"
-          },
-          "idempotencyKey": "$uuid"
-        }
-      }
-    },
-    {
-      "name": "async_wait_recovered_expired_write_raises_result_unavailable",
-      "description": "handle.wait() on a write that succeeded by recovery and whose result is also past retention (resultExpired true) raises ResultUnavailableError with the request ID, outcome applied and recoveredObjectId, not the generic expiry error.",
-      "call": {
-        "op": "qbd.invoices.create",
-        "kind": "enqueue",
-        "params": {
-          "customerId": "80000001-1700000000",
-          "transactionDate": "2026-10-05",
-          "memo": "Conformance invoice",
-          "lines": [
-            {
-              "itemId": "80000005-1700000000",
-              "quantity": 2,
-              "rate": "52.75"
-            }
-          ]
-        },
-        "wait": {
-          "timeoutMs": 20000
-        }
-      },
-      "exchanges": [
-        {
-          "expect": {
-            "method": "POST",
-            "path": "/v1/quickbooks-desktop/invoices",
-            "headers": {
-              "authorization": "Bearer sk_test_Conformance0Key0For0SDK0Tests000010nQFLR",
-              "daapi-end-user-id": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
-              "idempotency-key": {
-                "$uuid": true
-              },
-              "content-type": {
-                "$regex": "^application/json"
-              },
-              "prefer": "respond-async"
-            }
-          },
-          "respond": {
-            "status": 202,
-            "headers": {
-              "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w038",
-              "Location": "/v1/requests/req_01j9x4m6v4c8k2t7q0r5s3w1zd"
-            },
-            "body": {
-              "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-              "objectType": "request",
-              "createdAt": "2026-10-05T16:03:59.002Z",
-              "projectId": "proj_01j9x4m6v4c8k2t7q0r5s3w1zf",
-              "endUserId": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
-              "connectionId": "conn_01j9x4m6v4c8k2t7q0r5s3w1zc",
-              "operationId": "qbd.invoices.create",
-              "method": "POST",
-              "path": "/v1/quickbooks-desktop/invoices",
-              "mode": "async",
-              "status": "queued",
-              "outcome": "pending",
-              "sentAt": null,
-              "completedAt": null,
-              "durationMs": null,
-              "idempotencyKeyPresent": false,
-              "previousRequestId": null,
-              "waitingReason": "awaiting_check_in",
-              "queuePosition": 1,
-              "queueTtlExpiresAt": null,
-              "timings": {
-                "queuedMs": null,
-                "quickbooksMs": null,
-                "totalMs": null
-              },
-              "quickbooks": {
-                "qbxmlVersion": null,
-                "messageSetId": null,
-                "statusCode": null,
-                "statusSeverity": null
-              },
-              "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
-              "timeline": [],
-              "diagnosis": null,
-              "error": null,
-              "result": null,
-              "resultExpired": false
-            }
-          }
-        },
-        {
-          "expect": {
-            "method": "GET",
-            "path": "/v1/requests/req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-            "query": {
-              "waitSeconds": {
-                "$regex": "^[0-9]+$"
-              }
-            },
-            "headers": {
-              "idempotency-key": {
-                "$absent": true
-              }
-            }
-          },
-          "respond": {
-            "status": 200,
-            "headers": {
-              "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w039"
-            },
-            "body": {
-              "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-              "objectType": "request",
-              "createdAt": "2026-10-05T16:03:59.002Z",
-              "projectId": "proj_01j9x4m6v4c8k2t7q0r5s3w1zf",
-              "endUserId": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
-              "connectionId": "conn_01j9x4m6v4c8k2t7q0r5s3w1zc",
-              "operationId": "qbd.invoices.create",
-              "method": "POST",
-              "path": "/v1/quickbooks-desktop/invoices",
-              "mode": "async",
-              "status": "succeeded",
-              "outcome": "applied",
-              "sentAt": null,
-              "completedAt": "2026-10-05T16:09:00.000Z",
-              "durationMs": null,
-              "idempotencyKeyPresent": false,
-              "previousRequestId": null,
-              "waitingReason": null,
-              "queuePosition": null,
-              "queueTtlExpiresAt": null,
-              "timings": {
-                "queuedMs": null,
-                "quickbooksMs": null,
-                "totalMs": null
-              },
-              "quickbooks": {
-                "qbxmlVersion": null,
-                "messageSetId": null,
-                "statusCode": null,
-                "statusSeverity": null
-              },
-              "warnings": [],
-              "recovered": true,
-              "recoveredObjectId": "8000000C-1700000000",
-              "timeline": [],
-              "diagnosis": null,
-              "error": null,
-              "result": null,
-              "resultExpired": true
-            }
-          }
-        }
-      ],
-      "outcome": {
-        "handle": {
-          "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-          "status": "queued"
-        },
-        "error": {
-          "class": "ResultUnavailableError",
-          "type": "INTERNAL_ERROR",
-          "code": "INTERNAL_ERROR",
-          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-          "outcome": "applied",
-          "retryable": false,
-          "recoveredObjectId": "8000000C-1700000000",
-          "details": {
-            "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-            "reason": "result_unavailable",
-            "recoveredObjectId": "8000000C-1700000000"
-          },
-          "idempotencyKey": "$uuid"
-        }
-      }
-    },
-    {
-      "name": "async_mode_returns_handle_and_waits",
-      "description": "Async mode sends Prefer: respond-async, returns a request handle from the 202 response, and handle.wait() long-polls until the typed result is available.",
-      "call": {
-        "op": "qbd.invoices.create",
-        "kind": "enqueue",
-        "params": {
-          "customerId": "80000001-1700000000",
-          "transactionDate": "2026-10-05",
-          "memo": "Conformance invoice",
-          "lines": [
-            {
-              "itemId": "80000005-1700000000",
-              "quantity": 2,
-              "rate": "52.75"
-            }
-          ]
-        },
-        "wait": {
-          "timeoutMs": 20000
-        }
-      },
-      "exchanges": [
-        {
-          "expect": {
-            "method": "POST",
-            "path": "/v1/quickbooks-desktop/invoices",
-            "headers": {
-              "authorization": "Bearer sk_test_Conformance0Key0For0SDK0Tests000010nQFLR",
-              "daapi-end-user-id": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
-              "idempotency-key": {
-                "$uuid": true
-              },
-              "content-type": {
-                "$regex": "^application/json"
-              },
-              "prefer": "respond-async"
-            },
-            "body": {
-              "customerId": "80000001-1700000000",
-              "transactionDate": "2026-10-05",
-              "memo": "Conformance invoice",
-              "lines": [
-                {
-                  "itemId": "80000005-1700000000",
-                  "quantity": 2,
-                  "rate": "52.75"
-                }
-              ]
-            }
-          },
-          "respond": {
-            "status": 202,
-            "headers": {
-              "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w03a",
-              "Location": "/v1/requests/req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-              "Preference-Applied": "respond-async"
-            },
-            "body": {
-              "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-              "objectType": "request",
-              "createdAt": "2026-10-05T16:03:59.002Z",
-              "projectId": "proj_01j9x4m6v4c8k2t7q0r5s3w1zf",
-              "endUserId": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
-              "connectionId": "conn_01j9x4m6v4c8k2t7q0r5s3w1zc",
-              "operationId": "qbd.invoices.create",
-              "method": "POST",
-              "path": "/v1/quickbooks-desktop/invoices",
-              "mode": "async",
-              "status": "queued",
-              "outcome": "pending",
-              "sentAt": null,
-              "completedAt": null,
-              "durationMs": null,
-              "idempotencyKeyPresent": false,
-              "previousRequestId": null,
-              "waitingReason": "awaiting_check_in",
-              "queuePosition": 1,
-              "queueTtlExpiresAt": null,
-              "timings": {
-                "queuedMs": null,
-                "quickbooksMs": null,
-                "totalMs": null
-              },
-              "quickbooks": {
-                "qbxmlVersion": null,
-                "messageSetId": null,
-                "statusCode": null,
-                "statusSeverity": null
-              },
-              "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
-              "timeline": [],
-              "diagnosis": null,
-              "error": null,
-              "result": null,
-              "resultExpired": false
-            }
-          }
-        },
-        {
-          "expect": {
-            "method": "GET",
-            "path": "/v1/requests/req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-            "query": {
-              "waitSeconds": {
-                "$regex": "^[0-9]+$"
-              }
-            },
-            "headers": {
-              "idempotency-key": {
-                "$absent": true
-              }
-            }
-          },
-          "respond": {
-            "status": 200,
-            "headers": {
-              "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w03b"
-            },
-            "body": {
-              "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-              "objectType": "request",
-              "createdAt": "2026-10-05T16:03:59.002Z",
-              "projectId": "proj_01j9x4m6v4c8k2t7q0r5s3w1zf",
-              "endUserId": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
-              "connectionId": "conn_01j9x4m6v4c8k2t7q0r5s3w1zc",
-              "operationId": "qbd.invoices.create",
-              "method": "POST",
-              "path": "/v1/quickbooks-desktop/invoices",
-              "mode": "async",
-              "status": "queued",
-              "outcome": "pending",
-              "sentAt": null,
-              "completedAt": null,
-              "durationMs": null,
-              "idempotencyKeyPresent": false,
-              "previousRequestId": null,
-              "waitingReason": "behind_other_requests",
-              "queuePosition": 1,
-              "queueTtlExpiresAt": null,
-              "timings": {
-                "queuedMs": null,
-                "quickbooksMs": null,
-                "totalMs": null
-              },
-              "quickbooks": {
-                "qbxmlVersion": null,
-                "messageSetId": null,
-                "statusCode": null,
-                "statusSeverity": null
-              },
-              "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
-              "timeline": [],
-              "diagnosis": null,
-              "error": null,
-              "result": null,
-              "resultExpired": false
-            }
-          }
-        },
-        {
-          "expect": {
-            "method": "GET",
-            "path": "/v1/requests/req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-            "query": {
-              "waitSeconds": {
-                "$regex": "^[0-9]+$"
-              }
-            },
-            "headers": {
-              "idempotency-key": {
-                "$absent": true
-              }
-            }
-          },
-          "respond": {
-            "status": 200,
-            "headers": {
-              "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w03c"
-            },
-            "body": {
-              "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
-              "objectType": "request",
-              "createdAt": "2026-10-05T16:03:59.002Z",
-              "projectId": "proj_01j9x4m6v4c8k2t7q0r5s3w1zf",
-              "endUserId": "eu_01j9x4m6v4c8k2t7q0r5s3w1zb",
-              "connectionId": "conn_01j9x4m6v4c8k2t7q0r5s3w1zc",
-              "operationId": "qbd.invoices.create",
-              "method": "POST",
-              "path": "/v1/quickbooks-desktop/invoices",
-              "mode": "async",
-              "status": "succeeded",
-              "outcome": "applied",
-              "sentAt": null,
-              "completedAt": null,
-              "durationMs": null,
-              "idempotencyKeyPresent": false,
-              "previousRequestId": null,
-              "waitingReason": null,
-              "queuePosition": null,
-              "queueTtlExpiresAt": null,
-              "timings": {
-                "queuedMs": null,
-                "quickbooksMs": null,
-                "totalMs": null
-              },
-              "quickbooks": {
-                "qbxmlVersion": null,
-                "messageSetId": null,
-                "statusCode": null,
-                "statusSeverity": null
-              },
-              "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -9845,7 +9022,7 @@
             "status": 202,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w03e",
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w037",
               "Location": "/v1/requests/req_01j9x4m6v4c8k2t7q0r5s3w1zd"
             },
             "body": {
@@ -9881,8 +9058,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": null,
@@ -9910,7 +9085,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w03f"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w038"
             },
             "body": {
               "id": "req_01j9x4m6v4c8k2t7q0r5s3w1zd",
@@ -9945,8 +9120,6 @@
                 "statusSeverity": null
               },
               "warnings": [],
-              "recovered": false,
-              "recoveredObjectId": null,
               "timeline": [],
               "diagnosis": null,
               "error": {
@@ -9956,7 +9129,7 @@
                 "userFacingMessage": "Something went wrong. Please try again.",
                 "httpStatusCode": 502,
                 "integrationCode": null,
-                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w03d",
+                "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w036",
                 "cause": "Why QBD_WRITE_OUTCOME_UNKNOWN happens.",
                 "fixes": [
                   {
@@ -9988,7 +9161,7 @@
         "error": {
           "class": "OutcomeUnknownError",
           "code": "QBD_WRITE_OUTCOME_UNKNOWN",
-          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w03d",
+          "requestId": "req_01j9x4m6v4c8k2t7q0r5s3w036",
           "idempotencyKey": "$uuid"
         }
       }
@@ -10029,7 +9202,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w03g"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w039"
             },
             "body": {
               "objectType": "list",
@@ -10170,7 +9343,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w03h"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w03a"
             },
             "body": {
               "status": "ok",
@@ -10218,7 +9391,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w03z"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w03b"
             },
             "body": {
               "status": "ok",
@@ -10263,7 +9436,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w03j"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w03c"
             },
             "body": {
               "id": "80000001-1700000000",
@@ -10364,7 +9537,7 @@
             "status": 200,
             "headers": {
               "Content-Type": "application/json; charset=utf-8",
-              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w03k"
+              "Daapi-Request-Id": "req_01j9x4m6v4c8k2t7q0r5s3w03d"
             },
             "body": {
               "status": "ok",

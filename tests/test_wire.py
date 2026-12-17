@@ -17,10 +17,17 @@ from desktopaccountingapi._wire import (
     query_items,
 )
 from desktopaccountingapi.types import (
+    BatchBillCreateInput,
+    BatchItemReceiptCreateInput,
+    BillCreateInput,
     CustomFieldCreateInput,
     Invoice,
     InvoiceLine,
     InvoiceLineCreateInput,
+    ItemLineCreateInput,
+    ItemReceiptCreateInput,
+    LinkToTransactionLineCreateInput,
+    PurchaseItemLineCreateInput,
     Reference,
 )
 
@@ -149,3 +156,24 @@ def test_response_model_round_trip_and_tolerance() -> None:
     assert "aFieldAddedLater" not in out
     with pytest.raises(AttributeError):
         invoice.memo = "x"  # type: ignore[misc]
+
+
+def test_bill_and_item_receipt_take_old_and_mixed_item_lines() -> None:
+    plain = ItemLineCreateInput(item_id="80000001-1", quantity=1)
+    link = LinkToTransactionLineCreateInput(transaction_id="PO-1", transaction_line_id="PO-1-L2")
+    linked = PurchaseItemLineCreateInput(quantity=2, link_to_transaction_line=link)
+    old: list[ItemLineCreateInput] = [plain]
+    wire = [
+        {"itemId": "80000001-1", "quantity": 1},
+        {"quantity": 2, "linkToTransactionLine": {"transactionId": "PO-1", "transactionLineId": "PO-1-L2"}},
+    ]
+    assert body({"vendorId": "V-1", "itemLines": old}) == {"vendorId": "V-1", "itemLines": [wire[0]]}
+    assert body({"vendorId": "V-1", "itemLines": [plain, linked]}) == {"vendorId": "V-1", "itemLines": wire}
+    bill = BatchBillCreateInput(body=BillCreateInput(vendor_id="V-1", item_lines=[plain, linked]))
+    receipt = BatchItemReceiptCreateInput(body=ItemReceiptCreateInput(vendor_id="V-1", item_lines=old))
+    assert bill.to_dict() == {"operationId": "qbd.bills.create", "body": {"vendorId": "V-1", "itemLines": wire}}
+    assert receipt.to_dict() == {
+        "operationId": "qbd.itemReceipts.create",
+        "body": {"vendorId": "V-1", "itemLines": [wire[0]]},
+    }
+    assert "itemId" not in bill.to_dict()["body"]["itemLines"][1]

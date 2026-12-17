@@ -51,7 +51,6 @@ class EventType:
     REQUEST_FAILED: Final = "request.failed"
     REQUEST_CANCELED: Final = "request.canceled"
     REQUEST_OUTCOME_UNKNOWN: Final = "request.outcome_unknown"
-    REQUEST_OUTCOME_RESOLVED: Final = "request.outcome_resolved"
     CONNECTION_SETUP_COMPLETED: Final = "connection.setup_completed"
     CONNECTION_STATUS_CHANGED: Final = "connection.status_changed"
     CONNECTION_COMPANY_FILE_REMARKED: Final = "connection.company_file_remarked"

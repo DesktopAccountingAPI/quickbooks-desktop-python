@@ -63,8 +63,9 @@ class DaapiError(Exception):
 
     idempotency_key: Optional[str] = None
     """The ``Idempotency-Key`` the SDK sent for the write that raised this error (generated once per
-    call unless you passed ``idempotency_key``), else ``None``. Resend a write whose outcome is
-    ``pending`` or ``unknown``, or that failed without a response, only with this key."""
+    call unless you passed ``idempotency_key``), else ``None``. Check a pending write by request ID.
+    For an unknown outcome, check the request and verify the change in QuickBooks. Do not resend
+    either."""
 
     def __init__(self, message: str) -> None:
         super().__init__(message)
@@ -247,8 +248,9 @@ class IntegrationError(APIError):
 class OutcomeUnknownError(APIError):
     """``OUTCOME_UNKNOWN_ERROR``: a write reached QuickBooks but its result could not be confirmed.
 
-    Never retried automatically. Check the request resource or look the record up by
-    ``externalId``/``refNumber`` before trying again.
+    Never retried automatically. Do not resend a pending or unknown write. Check the request by
+    ID. For an unknown outcome, also verify the change in QuickBooks (for example by
+    ``externalId``/``refNumber``).
     """
 
 
@@ -260,29 +262,11 @@ class ResultUnavailableError(InternalError):
     """The result is no longer available.
 
     For a write that was applied (``outcome`` ``applied``), never send it again: read the object
-    instead, by ``recovered_object_id`` when it is set (the platform recovered the write after a lost
-    acknowledgement), or by your ``externalId`` or ``refNumber``. For a read (``outcome``
-    ``not_applicable``), it is safe to send the read again. Raised for a recovered write (``result``
-    null) and for ``500 INTERNAL_ERROR`` with ``details["reason"]`` ``result_unavailable``. Never
-    retried automatically. It is an ``InternalError`` because the API classifies it as
-    ``INTERNAL_ERROR``.
+    instead, by your ``externalId`` or ``refNumber``. For a read (``outcome`` ``not_applicable``),
+    it is safe to send the read again. Raised for ``500 INTERNAL_ERROR`` with ``details["reason"]``
+    ``result_unavailable``. Never retried automatically. It is an ``InternalError`` because the API
+    classifies it as ``INTERNAL_ERROR``.
     """
-
-    recovered_object_id: Optional[str]
-    """QuickBooks ID of the object the write created or changed (``details["recoveredObjectId"]``),
-    or ``None`` when the API did not name one."""
-
-    def __init__(
-        self,
-        message: str,
-        *,
-        status: Optional[int],
-        headers: Optional[httpx.Headers] = None,
-        error: Optional[Mapping[str, Any]] = None,
-        body: Any = None,
-    ) -> None:
-        super().__init__(message, status=status, headers=headers, error=error, body=body)
-        self.recovered_object_id = _str_or_none(self.details.get("recoveredObjectId")) or None
 
 
 CursorExpiredReason = Union[Literal["idle_timeout", "session_ended", "quickbooks_restarted", "evicted"], str]
@@ -351,10 +335,11 @@ class APITimeoutError(APIConnectionError):
 
 
 class RequestPendingError(DaapiError):
-    """The request is still running in QuickBooks when the call's time budget ended.
+    """The SDK did not return a final result.
 
-    The SDK never resubmits it. Wait for it with ``client.requests.retrieve(request_id,
-    wait_seconds=...)`` or a ``request.*`` webhook.
+    The SDK never resubmits the request. Check the request by ID
+    (``client.requests.retrieve(request_id, wait_seconds=...)``) or wait for a subscribed webhook.
+    Do not resend a pending write.
     """
 
     def __init__(
@@ -372,10 +357,10 @@ class RequestPendingError(DaapiError):
         self.request = request
         """The last request snapshot seen, if any."""
         self.timeout_error = timeout_error
-        """The ``504 QBD_REQUEST_TIMEOUT`` error (with ``details["diagnosis"]``) that started the wait, if any."""
+        """The ``504 QBD_REQUEST_TIMEOUT`` error (with ``details["diagnosis"]`` when available) that started the wait, if any."""
         self.poll_error = poll_error
         """The error of the poll that failed, when waiting ended because a poll failed. It says nothing
-        about the write: never resend with a new key because of it."""
+        about the write: do not resend because of it."""
 
 
 class WebhookVerificationError(DaapiError):

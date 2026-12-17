@@ -15,12 +15,12 @@ The Python client for [Desktop Accounting API](https://www.desktopaccountingapi.
 pip install desktopaccountingapi-quickbooks-desktop
 ```
 
-The current version is **0.12.5**. To pin it exactly:
+The current version is **1.0.0**. To pin it exactly:
 
 ```sh
-pip install "desktopaccountingapi-quickbooks-desktop==0.12.5"
-uv add "desktopaccountingapi-quickbooks-desktop==0.12.5"
-poetry add "desktopaccountingapi-quickbooks-desktop==0.12.5"
+pip install "desktopaccountingapi-quickbooks-desktop==1.0.0"
+uv add "desktopaccountingapi-quickbooks-desktop==1.0.0"
+poetry add "desktopaccountingapi-quickbooks-desktop==1.0.0"
 ```
 
 The distribution is `desktopaccountingapi-quickbooks-desktop`; the import package is `desktopaccountingapi`.
@@ -43,7 +43,7 @@ export DAAPI_SECRET_KEY="sk_test_..."
 
 `DesktopAccountingApi()` reads `DAAPI_SECRET_KEY` (and `DAAPI_BASE_URL`, if set). You can also pass `api_key=...`. The SDK checks the key's format and checksum locally, so a mistyped key fails before any network call.
 
-A secret key can read and write every connected company file in its project. Keep it on your server, in a secret manager or environment variable. Never ship it to a browser, never commit it. The API refuses browser requests from other origins on purpose. If a key leaks, revoke it in the dashboard and create a new one. See [Authentication and API keys](https://www.desktopaccountingapi.com/docs/get-started/authentication/).
+A full-access key can change every connected file in its project. A read-only key cannot. Keep it on your server, in a secret manager or environment variable. Never ship it to a browser, never commit it. The API refuses browser requests from other origins on purpose. If a key leaks, revoke it in the dashboard and create a new one. See [Authentication and API keys](https://www.desktopaccountingapi.com/docs/get-started/authentication/).
 
 ## Quickstart
 
@@ -118,22 +118,29 @@ More options, and what to do when a cursor expires, are in [Pagination](#paginat
 
 ### Create a record with an idempotency key
 
-Every write sends an `Idempotency-Key`. Pass your own, derived from your data, so a retry after a crash or timeout returns the first result instead of creating a duplicate:
+Every write sends an `Idempotency-Key`. Save one key per write. SDKs generate a new key per call unless you supply one. For an allowed retry within seven days, send the identical request with its original key. This records a web store order as a sales receipt with an inventory item line:
 
 ```python
 import datetime
 from decimal import Decimal
 
-from desktopaccountingapi.types import InvoiceLineCreateInput
+from desktopaccountingapi import ErrorCode, IntegrationError
+from desktopaccountingapi.types import SalesReceiptLineCreateInput
 
-invoice = client.qbd.invoices.create(
-    customer_id="80000001-1700000000",
-    transaction_date=datetime.date(2026, 10, 5),
-    ref_number="WEB-8812",
-    lines=[InvoiceLineCreateInput(item_id="80000005-1700000000", quantity=2, rate=Decimal("52.75"))],
-    idempotency_key="order-8812-invoice",
-)
-print(invoice.id, invoice.ref_number, invoice.subtotal)  # subtotal Decimal("105.50")
+try:
+    receipt = client.qbd.sales_receipts.create(
+        customer_id="80000001-1700000000",
+        transaction_date=datetime.date(2026, 10, 5),
+        ref_number="WEB-8812",
+        lines=[SalesReceiptLineCreateInput(item_id="80000005-1700000000", quantity=2, rate=Decimal("52.75"))],
+        idempotency_key="order-8812-sales-receipt",
+    )
+    print(receipt.id, receipt.ref_number, receipt.subtotal)  # subtotal Decimal("105.50")
+except IntegrationError as error:
+    if error.code != ErrorCode.QBD_REFERENCE_NOT_FOUND:
+        raise
+    # The customer or item is missing from this company file or is the wrong kind; error.param names it.
+    show_to_end_user(error.user_facing_message or error.message)
 ```
 
 ### Update a record with its revision number
@@ -322,7 +329,7 @@ Lists without cursor pagination (accounts, classes, terms and other small lists)
 
 ### Required arguments and confirmations
 
-- Required parameters are keyword arguments without a default, so leaving one out raises `TypeError` and mypy reports it. The SDK does not validate values itself (lengths, formats, combinations of filters): the API checks every request and answers `400 INVALID_PARAMETER`, naming the parameter, before anything reaches QuickBooks.
+- Required parameters are keyword arguments without a default, so leaving one out raises `TypeError` and mypy reports it. Passing a dict where a model belongs (`lines=[{"item_id": ...}]`) raises `TypeError` too, before anything is sent: build the model, `SalesReceiptLineCreateInput(item_id=...)`. The SDK does not validate values itself (lengths, formats, combinations of filters): the API checks every request and answers `400 INVALID_PARAMETER`, naming the parameter, before anything reaches QuickBooks.
 - Destructive operations need `confirm=True`, typed `Literal[True]`: `client.qbd.customers.delete(id, confirm=True)`.
 - Methods take keyword arguments. The models of whole request bodies and query strings are not exported; models nested in a request (`InvoiceLineCreateInput`) are.
 - Transaction deletes and voids take no confirmation, as in Conductor. Deleting a list record, merging two records and deleting a custom field definition do, because they cannot be undone.
@@ -344,12 +351,12 @@ Every error is a `DaapiError`. Problems found before sending (missing key, malfo
 | `INTEGRATION_CONNECTION_ERROR` | `IntegrationConnectionError` |
 | `INTEGRATION_ERROR` | `IntegrationError` |
 | `OUTCOME_UNKNOWN_ERROR` | `OutcomeUnknownError` |
-| `INTERNAL_ERROR` | `InternalError` (and `ResultUnavailableError` when the result is no longer available: for an applied write (`outcome` `applied`), never send it again and read the object instead (`recovered_object_id` when set); for a read (`not_applicable`), it is safe to send it again) |
+| `INTERNAL_ERROR` | `InternalError` (and `ResultUnavailableError` when the result is no longer available: for an applied write (`outcome` `applied`), never send it again and read the object instead; for a read (`not_applicable`), it is safe to send it again) |
 | any other | `APIError` |
 
-`APIConnectionError` (with `APITimeoutError`) means no response arrived after all retries. `RequestPendingError` means a request is still running in QuickBooks when the time budget ended. `WebhookVerificationError` comes from webhook verification. `ApiError`, `ApiConnectionError` and `ApiTimeoutError` are aliases.
+`APIConnectionError` (with `APITimeoutError`) means no response arrived after all retries. `RequestPendingError` means the SDK did not return a final result. Check the request by ID or wait for a subscribed webhook. Do not resend a pending write. `WebhookVerificationError` comes from webhook verification. `ApiError`, `ApiConnectionError` and `ApiTimeoutError` are aliases.
 
-Conductor's names work too (see [Porting from Conductor](#porting-from-conductor)). `ConductorError` is `DaapiError`. Every error from an HTTP response is also an `APIStatusError`, and for its status a `BadRequestError` (400), `NotFoundError` (404), `ConflictError` (409), `UnprocessableEntityError` (422) or `InternalServerError` (5xx): a 404 `INVALID_REQUEST_ERROR` is caught by both `except InvalidRequestError` and `except NotFoundError`. `status_code` is an alias of `status`.
+These error names carry over (see [Porting from Conductor](#porting-from-conductor)). `ConductorError` is `DaapiError`. Every error from an HTTP response is also an `APIStatusError`, and for its status a `BadRequestError` (400), `NotFoundError` (404), `ConflictError` (409), `UnprocessableEntityError` (422) or `InternalServerError` (5xx): a 404 `INVALID_REQUEST_ERROR` is caught by both `except InvalidRequestError` and `except NotFoundError`. `status_code` is an alias of `status`.
 
 `APIError` exposes the error object field by field: `status` (HTTP status), `type`, `code`, `message`, `user_facing_message`, `http_status_code`, `integration_code`, `request_id` (from the body, else the `Daapi-Request-Id` header), `cause`, `fixes` (each with `actor` and `action`), `docs_url`, `retryable`, `outcome`, `param`, `details` and the response `headers`. `ErrorCode` and `ErrorType` hold a constant for every catalog code and type:
 
@@ -371,7 +378,7 @@ Include the `request_id` when you contact support. See the [error handling guide
 
 ## Retries and idempotency
 
-Every write (create, update, delete, void, passthrough...) sends an `Idempotency-Key`: yours (`idempotency_key=...`) or a UUID generated once per call and reused on each retry of that call. The API stores the result per key for 7 days, so a retry never applies a write twice.
+Every write (create, update, delete, void, passthrough...) sends an `Idempotency-Key`. Save one key per write. SDKs generate a new key per call unless you supply one. For an allowed retry within seven days, send the identical request with its original key: pass it as `idempotency_key=...`. The SDK reuses a call's key on its own retries of that call.
 
 The SDK retries up to `max_retries` times (default 2) on:
 
@@ -387,7 +394,7 @@ It never retries when `Daapi-Should-Retry` is `false`, when the error's `outcome
 - `total_timeout` (client side, no default) limits the whole call: every attempt, the waits between retries, and the wait for a pending request. No SDK attempt or retry starts after it ends, and an attempt that runs past it fails with `APITimeoutError`. The async client enforces it as a hard bound. The sync client enforces it between network operations: each attempt's connect, read, write and pool timeouts are the time left, and the deadline is checked once headers arrive, between body chunks and after the body and its cleanup finish. One stalled read can therefore overrun by at most its read budget, and a server that keeps trickling header bytes can extend an attempt. The SDK never starts its own attempt or retry after the deadline. The sync client cannot bound everything: retries inside an injected transport (for example `httpx.HTTPTransport(retries=3)`), synchronous DNS lookups, and your own auth, hook, transport or cleanup code can run longer; how httpx applies its connect, read, write and pool timeouts depends on the transport; and a transport error that arrives after the deadline surfaces as `APIConnectionError` rather than `APITimeoutError`. If you need a hard bound, use the async client.
 - `server_timeout` (`Daapi-Timeout-Seconds`) is how long the API waits for QuickBooks before answering a sync call (API default 90 s, health check 60 s, maximum 300 s).
 
-If the API answers `504 QBD_REQUEST_TIMEOUT` because the request was sent to QuickBooks but has not finished, the SDK does not send it again. It long-polls `GET /v1/requests/{id}` until the request finishes or the call's deadline (`total_timeout`, else `timeout`) ends, then returns the typed result, raises the request's typed error, or raises `RequestPendingError` with `request_id` (and the last `request` snapshot). It also raises `RequestPendingError`, never the poll's own error, when a poll fails (`429`, `5xx`, `404`, network): that error says nothing about the write. `error.timeout_error` is the original 504 (with `details["diagnosis"]`) and `error.idempotency_key` the key the write was sent with; resend only with that key. Check the request later:
+After `504 QBD_REQUEST_TIMEOUT`, the SDK polls the original request by ID while time remains. It does not send it again: it long-polls `GET /v1/requests/{id}` until the request finishes or the call's deadline (`total_timeout`, else `timeout`) ends, then returns the typed result, raises the request's typed error, or raises `RequestPendingError` with `request_id` (and the last `request` snapshot). It also raises `RequestPendingError`, never the poll's own error, when a poll fails (`429`, `5xx`, `404`, network): that error says nothing about the write. `error.timeout_error` is the original 504 (with `details["diagnosis"]` when available) and `error.idempotency_key` the key the write was sent with. Check a pending write by request ID. For an unknown outcome, check the request and verify the change in QuickBooks. Do not resend either. To check later:
 
 ```python
 import datetime
@@ -402,7 +409,7 @@ try:
     )
 except RequestPendingError as error:
     request = client.requests.retrieve(error.request_id)
-    print(request.status)  # still "queued" or "running"; a webhook reports the result
+    print(request.status)  # the current status. A webhook reports status. Retrieve the request for its result.
 ```
 
 ## Async mode
@@ -460,7 +467,7 @@ Passthrough always sends an idempotency key, because a message other than a quer
 
 ## Porting from Conductor
 
-Code written for `conductor-py` runs on this SDK with two edits: the import and the API key. The resource tree, method names, keyword arguments and response fields are the same, and Conductor's `conductor_end_user_id=` and error class names are accepted.
+The invoice list example below ports with a new import, API key and end-user ID. The options and common errors shown here carry over. Check filters, pagination and custom field writes against the migration guide. Nested inputs are models here: a plain dict raises `TypeError`.
 
 ```python harness=none
 # Before (conductor-py):
@@ -474,7 +481,7 @@ from desktopaccountingapi import DesktopAccountingApi as Conductor
 
 client = Conductor(api_key=os.environ["DAAPI_SECRET_KEY"])
 
-# Everything below is unchanged Conductor code.
+# Use your new end-user ID here.
 end_user_id = "eu_01j9x4m6v4c8k2t7q0r5s3w1zb"
 client.qbd.health_check(conductor_end_user_id=end_user_id)
 for invoice in client.qbd.invoices.list(conductor_end_user_id=end_user_id, limit=50):
@@ -530,11 +537,11 @@ The [migration guide](https://www.desktopaccountingapi.com/docs/get-started/migr
 
 ## Versioning and changelog
 
-- This package follows [semantic versioning](https://semver.org/). Before 1.0, a minor version may contain breaking changes; they are marked Breaking in the [CHANGELOG](https://github.com/DesktopAccountingAPI/quickbooks-desktop-python/blob/main/CHANGELOG.md).
+- This package follows [semantic versioning](https://semver.org/): from 1.0.0, a breaking change needs a new major version. Before 1.0, a minor version could contain breaking changes; they are marked Breaking in the [CHANGELOG](https://github.com/DesktopAccountingAPI/quickbooks-desktop-python/blob/main/CHANGELOG.md).
 - The Python, Node.js, .NET and Java SDKs and the [MCP server](https://github.com/DesktopAccountingAPI/quickbooks-desktop-mcp) are released together with the same version number, generated from the same API contract.
 - Every release is listed in [CHANGELOG.md](https://github.com/DesktopAccountingAPI/quickbooks-desktop-python/blob/main/CHANGELOG.md) and tagged `v<version>` on GitHub.
-- The HTTP API is versioned in its path (`/v1`) and is additive-only from launch day. After launch, a breaking change requires a new version or an announced deprecation. Additive changes include new operations, fields, enum values and error codes; accept fields and enum values you do not know. This HTTP policy is separate from SDK versioning.
-- Each release is generated from one version of the API contract; `.daapi-sdk.json` and `desktopaccountingapi.CONTRACT_SHA256` record its digest (`sha256:8f752ea41eb0...` for this release), `desktopaccountingapi.API_VERSION` the API version and `desktopaccountingapi.__version__` the package version.
+- The HTTP API is versioned in its path (`/v1`). Since 2026-12-17, with SDK 1.0.0, `/v1` changes are additive only. Breaking API changes require a new version path. This policy applies regardless of client or SDK version. Additive changes include new operations, fields, enum values and error codes; accept fields and enum values you do not know.
+- Each release is generated from one version of the API contract; `.daapi-sdk.json` and `desktopaccountingapi.CONTRACT_SHA256` record its digest (`sha256:ee48454ea5d5...` for this release), `desktopaccountingapi.API_VERSION` the API version and `desktopaccountingapi.__version__` the package version.
 
 ## Support
 
@@ -548,7 +555,7 @@ The [migration guide](https://www.desktopaccountingapi.com/docs/get-started/migr
 
 The toolchain is pinned in `mise.toml`. `mise run check` installs the pinned dev tools with uv and runs ruff, `mypy --strict`, the unit tests, the cross-language conformance suite (against `conformance/mock-server.mjs`), the example type checks, the README samples (`mypy --strict` on every Python block of this file, and the quickstart against the mock server) and a build plus clean install of the wheel. Set `UV_PYTHON=3.9` (or any supported version) to run it on another interpreter.
 
-To install from source: `pip install "git+https://github.com/DesktopAccountingAPI/quickbooks-desktop-python.git@v0.12.5"`. The code under `src/desktopaccountingapi/types` and `src/desktopaccountingapi/resources`, `api.md`, `conformance/fixtures` and this README are generated; see [CONTRIBUTING.md](https://github.com/DesktopAccountingAPI/quickbooks-desktop-python/blob/main/CONTRIBUTING.md).
+To install from source: `pip install "git+https://github.com/DesktopAccountingAPI/quickbooks-desktop-python.git@v1.0.0"`. The code under `src/desktopaccountingapi/types` and `src/desktopaccountingapi/resources`, `api.md`, `conformance/fixtures` and this README are generated; see [CONTRIBUTING.md](https://github.com/DesktopAccountingAPI/quickbooks-desktop-python/blob/main/CONTRIBUTING.md).
 
 ## License
 
